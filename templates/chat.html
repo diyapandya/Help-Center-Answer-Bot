@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Chat with Hearth AI</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/chat.css') }}">
+</head>
+
+<body>
+
+    <main class="chat-layout">
+
+        <header class="chat-top">
+
+            <a href="/" class="back-home">← Home</a>
+
+            <span class="chat-brand">HEARTH FIBRE</span>
+
+            <button id="resetChat" class="reset-btn" title="New conversation">
+                ↻
+            </button>
+
+        </header>
+
+
+        <section class="chat-card" aria-label="Hearth AI conversation">
+
+            <div class="bot-header">
+
+                <div class="bot-profile">
+                    <div class="bot-avatar">H</div>
+
+                    <div>
+                        <h2>Hearth AI</h2>
+                        <span><i></i> Ready to help</span>
+                    </div>
+                </div>
+
+                <div class="bot-actions">
+                    <button id="resetChatHeader" title="New chat">↻</button>
+                </div>
+
+            </div>
+
+
+            <!-- Conversation -->
+            <div class="conversation" id="messages" aria-live="polite">
+
+                <div class="date-label">TODAY</div>
+
+                <div class="bot-message">
+                    <div class="mini-avatar">H</div>
+
+                    <div class="message-content">
+                        <span class="sender">Hearth AI</span>
+
+                        <div class="bubble bot-bubble">Hey there! 👋 Welcome to Hearth Fibre. I can help with your broadband plans, payments, internet issues and more. What would you like to know?</div>
+                    </div>
+                </div>
+
+
+                <!-- Quick replies -->
+                <div class="quick-replies" id="quickReplies">
+
+                    <button data-question="What broadband plans do you offer?">
+                        Broadband plans
+                    </button>
+
+                    <button data-question="How can I troubleshoot my internet connection?">
+                        Internet issues
+                    </button>
+
+                    <button data-question="How can I make a payment?">
+                        Payments
+                    </button>
+
+                    <button data-question="How can I contact customer support?">
+                        Support
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- Input -->
+            <div class="chat-bottom">
+
+                <form id="chatForm">
+
+                    <textarea
+                        id="userInput"
+                        rows="1"
+                        maxlength="1000"
+                        placeholder="Type your message..."
+                        aria-label="Type your message"
+                    ></textarea>
+
+                    <button type="submit" id="sendBtn" aria-label="Send">
+                        ➤
+                    </button>
+
+                </form>
+
+                <div class="input-footer">
+                    <span>✦ HEARTH AI</span>
+                    <span id="charCount">0/1000</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <p class="chat-disclaimer">
+            AI responses are based on available help-centre articles.
+        </p>
+
+    </main>
+
+
+    <script src="{{ url_for('static', filename='js/chat.js') }}"></script>
+
+</body>
+</html>
